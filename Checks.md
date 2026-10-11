@@ -199,45 +199,16 @@ The type error names the file twice: once as a full path, and once as its DataMo
 
 ## Skips and usage errors
 
-A `--defs` path that does not exist skips the types check rather than failing the run:
+A `--defs` path that does not exist is a usage error: the run stops before any check and exits 2.
 
 ```console
 $ python rbx_check.py place --only types --defs missing.d.luau
-{
-  "ok": true,
-  "project": "place",
-  "checks": {
-    "types": {
-      "status": "skip",
-      "reason": "--defs file not found: missing.d.luau"
-    }
-  },
-  "project_file": "default.project.json",
-  "sources": [
-    "src/shared",
-    "src/server",
-    "src/client"
-  ],
-  "toolchain_file": "rokit.toml",
-  "packages": null,
-  "tools": {
-    "rojo": true,
-    "selene": true,
-    "stylua": true,
-    "luau-lsp": true,
-    "lune": true
-  },
-  "summary": {
-    "pass": 0,
-    "fail": 0,
-    "skip": 1
-  }
-}
+{"ok": false, "error": "--defs file not found: missing.d.luau"}
 $ echo $?
-0
+2
 ```
 
-Watch for this: in 0.1.1 the run still reports `ok: true` and exits 0. Read `summary.skip`, not only `ok`.
+In 0.1.1 this was reported as a skip with `ok: true` and exit 0; since 0.1.2 a path you named must exist.
 
 A folder with no `*.project.json` is not a Rojo project:
 

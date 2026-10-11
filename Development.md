@@ -58,6 +58,6 @@ Each skill follows the evergreen protocol in pointer mode (`"protocol": "plugin"
 
 The repository's `ai-docs/notes/2026-10-10-wiki-run/` folder holds:
 
-- `2026-10-10-wiki-verify.py`: runs every command on these pages against a checkout of tag v0.1.1.
+- `2026-10-10-wiki-verify.py`: runs every command on these pages against a checkout of tag v0.1.2.
 - `2026-10-10-wiki-verify.out.txt`: its saved output, with run-specific values masked.
 - `2026-10-10-github-wiki.md`: how to update the wiki at the next release.

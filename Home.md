@@ -20,4 +20,4 @@ The skills sit around Roblox's own tooling and do not replace it. Studio has a b
 
 ## About these pages
 
-These pages describe roblox-agent 0.1.1. Every command output on them was printed by that release's scripts, run on Windows 11 against a fixture place and a fake Open Cloud server (see [Development](Development)). Nothing on these pages was run against a live Studio session with a place open, or against the real Open Cloud API. Those runs are listed as owed in the repository's `ai-docs/HANDOFF.md`.
+These pages describe roblox-agent 0.1.2. Every command output on them was printed by that release's scripts, run on Windows 11 against a fixture place and a fake Open Cloud server (see [Development](Development)). Nothing on these pages was run against a live Studio session with a place open, or against the real Open Cloud API. Those runs are listed as owed in the repository's `ai-docs/HANDOFF.md`.

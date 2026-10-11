@@ -9,7 +9,7 @@ Roblox publishes its docs for agents:
 - `https://create.roblox.com/docs/api/search/<question>` returns JSON matches.
 - `https://create.roblox.com/docs/reference/engine/deprecated.md` lists deprecated APIs.
 
-The skill names the page it relied on in each reply. In its eval run, asked "Is BodyVelocity still OK to use?", the agent fetched `BodyVelocity.md` and `deprecated.md` and cited both. The class page marks itself Deprecated but does not name its replacement. `https://create.roblox.com/docs/physics/mover-constraints.md` does, so 0.1.1 cites that page for movers.
+The skill names the page it relied on in each reply. In its eval run, asked "Is BodyVelocity still OK to use?", the agent fetched `BodyVelocity.md` and `deprecated.md` and cited both. The class page marks itself Deprecated but does not name its replacement. `https://create.roblox.com/docs/physics/mover-constraints.md` does, so the skill cites that page for movers.
 
 ## Deprecated calls models still write
 

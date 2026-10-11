@@ -20,7 +20,7 @@ Not the same scripts. With Rojo serving, the files are the source of truth, and 
 
 ## The types check was skipped but everything else passed. Is the code verified?
 
-No. A skip is not a pass. Enable the types check (`--fetch-defs` or `--defs`) and run it again. In 0.1.1 a skip leaves `ok` true and the exit code 0, so read the `summary`.
+No. A skip is not a pass. Enable the types check (`--fetch-defs` or `--defs`) and run it again. A skip leaves `ok` true and the exit code 0, so read the `summary`. A `--defs` file that does not exist is not a skip: since 0.1.2 it is a usage error (exit 2).
 
 ## Why do the tools fail with "Failed to find tool ... in any project manifest file"?
 

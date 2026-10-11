@@ -31,16 +31,21 @@ usage: rbx_cloud.py run [-h] --universe UNIVERSE --place PLACE
                         [--key-env KEY_ENV] [--dry-run] [--version VERSION]
                         --script SCRIPT [--timeout TIMEOUT] [--no-wait]
 
+run a Luau script on a Roblox server (Luau Execution) and print its results
+and logs
+
 options:
   -h, --help           show this help message and exit
-  --universe UNIVERSE
-  --place PLACE
-  --key-env KEY_ENV
-  --dry-run
-  --version VERSION
-  --script SCRIPT
-  --timeout TIMEOUT
-  --no-wait
+  --universe UNIVERSE  the experience's universe id (a number)
+  --place PLACE        the place id (a number)
+  --key-env KEY_ENV    environment variable that holds the Open Cloud API key
+                       (default ROBLOX_API_KEY)
+  --dry-run            print the request without sending it; no key needed
+  --version VERSION    run against this place version (default: the latest)
+  --script SCRIPT      the Luau file to run
+  --timeout TIMEOUT    task timeout in seconds (default 300, the maximum)
+  --no-wait            return as soon as the task is created, with its path to
+                       poll
 $ echo $?
 0
 ```
@@ -159,15 +164,20 @@ usage: rbx_cloud.py publish [-h] --universe UNIVERSE --place PLACE
                             [--key-env KEY_ENV] [--dry-run] --file FILE
                             [--type {Saved,Published}] [--yes]
 
+upload a .rbxl or .rbxlx file as a new place version
+
 options:
   -h, --help            show this help message and exit
-  --universe UNIVERSE
-  --place PLACE
-  --key-env KEY_ENV
-  --dry-run
-  --file FILE
+  --universe UNIVERSE   the experience's universe id (a number)
+  --place PLACE         the place id (a number)
+  --key-env KEY_ENV     environment variable that holds the Open Cloud API key
+                        (default ROBLOX_API_KEY)
+  --dry-run             print the request without sending it; no key needed
+  --file FILE           the place file to upload
   --type {Saved,Published}
-  --yes
+                        Saved (default) stores a version; Published makes it
+                        live for players
+  --yes                 confirm a Published upload; the user must have agreed
 $ echo $?
 0
 ```
