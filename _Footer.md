@@ -1,0 +1,1 @@
+This wiki describes roblox-agent 0.1.1 (tag v0.1.1, commit fe7dbf8) and was last updated on 2026-10-10. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/roblox-agent/issues).
