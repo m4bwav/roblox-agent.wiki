@@ -1,14 +1,18 @@
+New to this? Get what you need below, skipping any you already have, then install the skills.
+
 ## What you need
 
 - An agent that reads Agent Skills: Claude Code, Codex, Cursor, GitHub Copilot (CLI or VS Code), or Gemini CLI.
-- Python 3.9 or newer for the two scripts. They use the standard library only. CI runs them on Python 3.9 and 3.14 on Linux, macOS and Windows.
-- For the checks: the Roblox toolchain installed with Rokit (rojo, selene, StyLua, luau-lsp, optionally lune). [Project on disk](Project-on-Disk) has the commands.
-- For Studio work: Roblox Studio on Windows or macOS. There is no Linux Studio.
-- For Open Cloud: an API key you create in the Creator Dashboard.
+- Python 3.9 or newer for the two scripts ([Install Python](Install-Python)). Skip if `python --version` prints 3.9 or later. They use the standard library only. CI runs them on Python 3.9 and 3.14 on Linux, macOS and Windows.
+- For the checks: the Roblox toolchain installed with Rokit (rojo, selene, StyLua, luau-lsp, optionally lune). See [Install Rokit](Install-Rokit).
+- For Studio work: Roblox Studio on Windows or macOS ([Install Roblox Studio](Install-Roblox-Studio)). There is no Linux Studio.
+- For Open Cloud: an API key you create in the Creator Dashboard ([Open Cloud](Open-Cloud)).
+
+Stuck? See [Troubleshooting](Troubleshooting).
 
 The skills install none of these. The agent asks before it installs anything.
 
-## Install as a Claude Code plugin
+## Install as a plugin
 
 In Claude Code:
 

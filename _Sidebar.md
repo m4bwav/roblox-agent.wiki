@@ -1,8 +1,15 @@
 [Home](Home)
 
-Using it
+Setup
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install Rokit](Install-Rokit)
+- [Install Roblox Studio](Install-Roblox-Studio)
+- [Troubleshooting](Troubleshooting)
+
+Using it
+
 - [Choosing a route](Choosing-a-Route)
 - [Studio MCP](Studio-MCP)
 - [Project on disk](Project-on-Disk)
