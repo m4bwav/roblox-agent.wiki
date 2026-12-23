@@ -2,9 +2,9 @@ An agent edits files well and Studio's DataModel badly. The `roblox-agent-projec
 
 ## Script Sync or Rojo
 
-| | Studio Script Sync | Rojo 7.7 |
+| | Studio Script Sync | Rojo 7.8 |
 |---|---|---|
-| Released | Full release 2026-06-17 (public beta from 2025-11-12) | 7.7.1 on 2026-10-02 |
+| Released | Full release 2026-06-17 (public beta from 2025-11-12) | 7.8.1 on 2026-12-19 |
 | Source of truth | The place | The files |
 | What syncs | Script, LocalScript, ModuleScript and Folder, both ways | Anything `default.project.json` describes: scripts, models, properties, data files |
 | Extra tools | None | Rojo and its Studio plugin, usually through Rokit |
@@ -49,7 +49,7 @@ rokit add JohnnyMorganz/luau-lsp
 rokit add lune-org/lune
 ```
 
-The verify run installed rojo 7.7.1, StyLua 2.6.0, selene 0.32.0, luau-lsp 1.70.1 and lune 0.10.5 this way. `rokit add` can ask to trust a tool on first use; from a shell with no terminal, `rokit add --force` or `rokit trust <owner/repo>` avoids the prompt. Add `UpliftGames/wally` or `pesde-pkg/pesde` only if the project uses packages.
+The verify run on 2026-12-22 used rojo 7.8.1, StyLua 2.7.0, selene 0.33.0, luau-lsp 1.71.0 and lune 0.11.2, installed this way. `rokit add` can ask to trust a tool on first use; from a shell with no terminal, `rokit add --force` or `rokit trust <owner/repo>` avoids the prompt. `rojo upload` publishes live unless you give `--skip-publish`, and without `--api-key` it uses the Roblox login cookie on the machine. Add `UpliftGames/wally` or `pesde-pkg/pesde` only if the project uses packages.
 
 Rokit's shims resolve a tool only inside a folder whose manifest lists it. Outside one, every tool fails with "Failed to find tool ... in any project manifest file", so run them from the project root. `rbx_check.py` does that for you.
 

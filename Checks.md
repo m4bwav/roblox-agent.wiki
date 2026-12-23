@@ -164,7 +164,7 @@ $ python rbx_check.py broken --only types
       "output_tail": [
         "[INFO] Loading definitions file: @roblox - <cache>\globalTypes.d.luau",
         "[WARN] client does not allow didChangeWatchedFiles registration - automatic updating on sourcemap changes disabled",
-        "<demo>\broken\src\shared\Bad.luau [game/ReplicatedStorage/Shared/Bad](3,1): TypeError: Expected this to be 'number', but got 'string'",
+        "<demo>\broken\src\shared\Bad.luau [game/ReplicatedStorage/Shared/Bad](3,19): TypeError: Expected this to be 'number', but got 'string'",
         "src/shared/Bad.luau(2,7): LocalUnused: Variable 'unused' is never used; prefix with '_' to silence"
       ],
       "output_lines": 4
@@ -196,6 +196,8 @@ $ echo $?
 ```
 
 The type error names the file twice: once as a full path, and once as its DataModel path (`game/ReplicatedStorage/Shared/Bad`), which comes from the sourcemap.
+
+luau-lsp 1.71.0 (2026-12-13) and later analyze with Luau's new type solver, so an upgrade can add or remove type errors in code nobody touched. Upgrade it in a commit of its own. `luau-lsp analyze --flag:LuauSolverV2=false` keeps the old solver for a while.
 
 ## Skips and usage errors
 

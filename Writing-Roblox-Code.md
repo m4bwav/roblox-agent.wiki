@@ -1,5 +1,9 @@
 The `roblox-agent-workflow` skill holds the rules for Roblox code an agent writes or reviews. Practitioners name four places where AI-written Roblox code fails review: deprecated APIs, trusting the client, unsafe player data, and refactors that delete half a feature. The skill covers each.
 
+## Design before code
+
+A new experience or a gameplay feature starts with a plan: a one-pager in the repository, one ModuleScript with the game's measures, cards for the enemies, debug commands that only the owner can use, and a playtest protocol. The skill's [game-design reference](https://github.com/m4bwav/roblox-agent/blob/main/skills/roblox-agent-workflow/references/game-design.md) has the templates.
+
 ## Look it up, do not recall it
 
 Roblox publishes its docs for agents:

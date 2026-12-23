@@ -41,7 +41,7 @@ rokit add JohnnyMorganz/luau-lsp
 rokit add lune-org/lune
 ```
 
-This writes `rokit.toml`, which pins each version so everyone on the project gets the same ones. `rokit add` asks you to trust each tool the first time; answer yes. Lune is optional. The verify run on 2026-10-10 got rojo 7.7.1, StyLua 2.6.0, selene 0.32.0, luau-lsp 1.70.1 and lune 0.10.5. More on [Project on disk](Project-on-Disk#the-toolchain-with-rokit).
+This writes `rokit.toml`, which pins each version so everyone on the project gets the same ones. `rokit add` asks you to trust each tool the first time; answer yes. Lune is optional. The verify run on 2026-12-22 used rojo 7.8.1, StyLua 2.7.0, selene 0.33.0, luau-lsp 1.71.0 and lune 0.11.2. More on [Project on disk](Project-on-Disk#the-toolchain-with-rokit).
 
 ## Check the install
 

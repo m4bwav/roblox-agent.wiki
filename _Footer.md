@@ -1,1 +1,1 @@
-This wiki describes roblox-agent 0.1.2 (tag v0.1.2, commit bbc4329) and was last updated on 2026-12-06. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/roblox-agent/issues).
+This wiki describes roblox-agent 0.1.14 (tag v0.1.14, commit 8f0f4c2) and was last updated on 2026-12-22. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/roblox-agent/issues).

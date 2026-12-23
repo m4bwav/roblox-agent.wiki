@@ -3,7 +3,7 @@ An agent can work on a Roblox game three ways. Each needs different things and p
 | Route | Needs | Good for | Evidence the step worked |
 |---|---|---|---|
 | Files on disk (Rojo or Script Sync) | The toolchain; Studio only to see the result | Scripts, modules, tests, CI: most coding work | `rojo build` exit 0, then a passing `rbx_check.py` report |
-| Studio MCP | Studio open with a place loaded, the MCP setting on | Inspecting the DataModel, console output, screenshots, playtests, edits to instances, UI and terrain | `list_roblox_studios` lists the Studio; a read-back or a playtest log after each edit |
+| Studio MCP | Studio running, the MCP setting on (builds from before 2026-12-16 also need an open place) | Inspecting the DataModel, console output, screenshots, playtests, edits to instances, UI and terrain | `list_roblox_studios` lists the Studio; a read-back or a playtest log after each edit |
 | Open Cloud | An API key scoped to one experience | Engine tests on real Roblox servers, place uploads, CI | The task's JSON shows `state: COMPLETE` with results, or a `versionNumber` |
 
 ## How the choice usually goes

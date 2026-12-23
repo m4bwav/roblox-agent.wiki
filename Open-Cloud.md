@@ -1,6 +1,6 @@
 `rbx_cloud.py` (in `skills/roblox-agent-cloud/scripts/`) runs Luau on a Roblox server through Open Cloud's Luau Execution API, and uploads a place file as a new version. It prints one JSON object. The API key comes only from an environment variable, and the script never prints it.
 
-Every output on this page came from a fake Open Cloud server on 127.0.0.1, or from `--dry-run`. Not tested: a run against the real `apis.roblox.com`.
+Every output on this page came from a fake Open Cloud server on 127.0.0.1, or from `--dry-run`. The script also ran against the real service on 2026-10-11: a Luau task, a failing task, two Jest tests and two Saved uploads to a test place.
 
 ## The key
 
@@ -9,7 +9,7 @@ Create the key in the Creator Dashboard (Open Cloud, API Keys), limited to one e
 - Luau Execution needs `universe.place.luau-execution-session`, write and read.
 - Uploading place versions needs `universe-places`, write.
 
-Put it in `ROBLOX_API_KEY`, or in another variable you name with `--key-env`. On Windows, `setx ROBLOX_API_KEY "<key>"` and then a new terminal. In CI, use a repository secret. Without a key:
+Put it in `ROBLOX_API_KEY`, or in another variable you name with `--key-env`. On Windows, `setx ROBLOX_API_KEY "<key>"` and then a new terminal. In CI, use a repository secret. A key that nobody used or edited for 60 days expires by itself. Without a key:
 
 ```console
 $ python rbx_cloud.py run --universe 1234567 --place 7654321 --script task.luau
@@ -147,12 +147,31 @@ $ echo $?
 2
 ```
 
-Limits from Roblox's docs on 2026-10-10:
+Limits from Roblox's docs on 2026-12-18:
 
 - A task runs at most 5 minutes, and at most 10 run at once per place.
 - A key owner can create 5 tasks a minute.
 - Scripts and results can be up to 4 MB each; logs keep 450 KB.
 - Task data is kept for 24 hours.
+
+There is also a limit per hour that the docs leave out. It varies: 40 new tasks in 10 minutes went through on 2026-10-11, and one user got about 6 an hour on 2026-12-16 ([DevForum 4890044](https://devforum.roblox.com/t/4890044)). It counts per account, so another key or place does not help. The answer says in `retry_after` how many seconds to wait:
+
+```console
+$ python rbx_cloud.py run --universe 1234567 --place 7654321 --script task.luau
+{
+  "ok": false,
+  "stage": "create",
+  "http": 429,
+  "response": {
+    "code": "RESOURCE_EXHAUSTED",
+    "retry_after": 1840
+  }
+}
+$ echo $?
+1
+```
+
+Put all checks of one run into one task.
 
 A task's changes to the place are lost unless the script calls `SavePlaceAsync`.
 
@@ -223,7 +242,7 @@ $ echo $?
 2
 ```
 
-The skill passes `--yes` only after you say so in the conversation. Roblox's docs label this endpoint beta. It does not update EditableImage, EditableMesh, PartOperation, SurfaceAppearance or BaseWrap instances; publish those from Studio.
+The skill passes `--yes` only after you say so in the conversation. Roblox's docs label this endpoint beta. Their own guide has used the Assets API since November 2026; the script still sends the older request, which the reference keeps. It does not update EditableImage, EditableMesh, PartOperation, SurfaceAppearance or BaseWrap instances; publish those from Studio.
 
 ## Engine tests in CI with Jest Roblox
 
@@ -231,7 +250,11 @@ The skill passes `--yes` only after you say so in the conversation. Roblox's doc
 2. Upload it to the test place as a Saved version and note the `versionNumber`.
 3. Run `skills/roblox-agent-cloud/references/run-jest.luau` against that version with `rbx_cloud.py run --version <n>`. It returns the passed, failed and total counts, and fails the task when a test fails or none were found.
 
-Not tested: `run-jest.luau` against a live place. It is adapted from Jest Roblox's README. For large suites, `christopher-buss/jest-roblox-cli` and Roblox's `rocale-cli` do the same over Open Cloud with fuller reporting.
+On 2026-10-11 `run-jest.luau` passed 2 of 2 tests in a live test place, after `LoadStringEnabled` was switched on there. It is adapted from Jest Roblox's README. For large suites, `christopher-buss/jest-roblox-cli` and Roblox's `rocale-cli` do the same over Open Cloud with fuller reporting.
+
+## The rest of Open Cloud
+
+Open Cloud has more than 1,200 operations, and more than half are marked experimental. How to find one, how to upload through the Assets API, and how to keep a test server running between scripts (the Game Server API, beta since 2026-12-17) are in the skill's [Open Cloud reference](https://github.com/m4bwav/roblox-agent/blob/main/skills/roblox-agent-cloud/references/other-open-cloud.md).
 
 ## Exit codes
 

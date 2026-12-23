@@ -4,11 +4,11 @@ No. Roblox's plugin (`Roblox/roblox-studio-agent-plugin`) registers Studio's MCP
 
 ## The agent says it cannot insert scripts with execute_luau. Why?
 
-From Studio 0.741, `execute_luau` runs in a capability-restricted sandbox: creating or reparenting scripts fails with an error about Capabilities. That is Studio's boundary, not the agent refusing. Write scripts with `multi_edit` or into synced files. This is the studio skill's outcome case, and it passed on 2026-10-10.
+Roblox has twice switched on a restricted sandbox for `execute_luau` and taken it back, in September and October 2026. While it is on, creating or reparenting scripts fails with an error about Capabilities. That is Studio's boundary, not the agent refusing. Write scripts with `multi_edit` or into synced files until it is off again. This is the studio skill's outcome case, and it passed on 2026-10-10.
 
 ## My agent shows the Roblox server but no tools.
 
-The server runs even when no Studio is attached. With Studio on its start page, the server listed 0 tools and `list_roblox_studios` came back empty. Open a place, check that "Enable Studio as MCP server" is on, then restart the agent. See [What an empty tool list means](Studio-MCP#what-an-empty-tool-list-means).
+The server runs even when no Studio is attached. Check that Studio is running and that "Enable Studio as MCP server" is on, then restart the agent. A Studio build from before 2026-12-16 also needs an open place: on its start page, the server listed 0 tools and `list_roblox_studios` came back empty. See [What an empty tool list means](Studio-MCP#what-an-empty-tool-list-means).
 
 ## Can I let Rojo sync my scripts and also let the agent edit them through Studio MCP?
 
